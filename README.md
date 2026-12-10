@@ -12,7 +12,7 @@ built into the game. The gameplay should stay as close to the original as possib
 with optional modern extensions.
 
 Part of *MetalSnake's Classic Mac Ports*; "Ouro" (from Ouroboros) is the
-name of these ports: the old game in a new skin.
+name these ports share.
 
 Work in progress, see [TODO.md](TODO.md).
 
