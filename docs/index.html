@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ouro S.C.Out</title>
-<meta name="description" content="S.C.Out, the 1993 Mac game by Kalisto, rewritten to run on macOS, Windows and Linux - the same 101 levels, rules, sounds and music.">
+<meta name="description" content="S.C.Out, the 1993 Mac game by Kalisto, rewritten for macOS, Windows and Linux, with the original's 101 levels, rules, sounds and music.">
 <link rel="icon" type="image/png" href="site/player.png">
 <link rel="stylesheet" href="site/style.css">
 <script src="site/dissolve.js" defer></script>
@@ -28,8 +28,8 @@
     <noscript><img class="pixel" src="site/title.png" width="512" height="364" alt="The title picture of S.C.Out"></noscript>
   </div>
   <p class="lead">S.C.Out, the 1993 Mac game by Kalisto, rewritten to run on macOS, Windows and
-  Linux. The same 101 levels, rules, sounds and music as the original - in a window or full screen,
-  with sharp pixels.</p>
+  Linux. The 101 levels, the rules, the sounds and the music are the original's; it plays in a
+  window or full screen, with sharp pixels.</p>
   <p class="actions">
     <a class="button" href="#play">Build and play</a>
     <a class="button" href="https://github.com/metalsnake-classic-mac-ports/Ouro-S.C.Out">Source on GitHub</a>
@@ -40,9 +40,9 @@
   <h2 id="game"><img class="pixel" src="site/heading-game.png" alt="The game" width="244" height="32"></h2>
   <p>You steer a small armoured scout through a hostile base, one screen of boxes at a time. Open
   doors with keys and switches, ride rails and teleporters, push your way past conveyors, dodge
-  cannons and mines - and destroy the target that ends each level.</p>
-  <p>The puzzles get mean quickly. Checkpoints on the way, and a self destruct button for the moments
-  you have locked yourself in.</p>
+  cannons and mines, and destroy the target that ends each level.</p>
+  <p>The puzzles get mean quickly. There are checkpoints on the way, and a self destruct button for
+  when you have locked yourself in.</p>
   <figure>
     <img class="pixel" src="site/screen-level68.png" width="1024" height="728" loading="lazy"
          alt="Level 68: the scout on its start box, a jungle, mirrors, cannons and doors">
@@ -52,18 +52,20 @@
 
 <section class="box" aria-labelledby="faithful">
   <h2 id="faithful"><img class="pixel" src="site/heading-faithful.png" alt="As in 1993" width="296" height="32"></h2>
-  <p>This is not a remake. The levels, pictures and sounds come from the original Mac version, and
+  <p>The levels, pictures and sounds come from the original Mac version, and
   the rules were taken from its program code and checked against it: the original's code runs in an
   emulator next to this version, and both have to do exactly the same, frame by frame.</p>
   <ul>
     <li>The game runs at 60 frames per second, like the original on a fast enough Mac.</li>
-    <li>Fred Motte's music, played by a copy of the original's own music player - with a few bugs of
+    <li>Fred Motte's music, played by a copy of the original's own music player, with a few bugs of
       that player fixed.</li>
     <li>Bugs of the original game are written down, and where fixing one would change how the game
-      plays, it stays.</li>
-    <li>New: dying costs nothing (the game counts your deaths instead of taking lives), any level
-      from the level selection with your best times, Continue where you quit, and a rewind button
-      (Backspace) that shows the last minutes as a timeline to play on from.</li>
+      plays, it stays; bugs that only hurt the player, such as projectiles drawn in the wrong
+      colours, are fixed.</li>
+    <li>New: dying costs nothing. The game counts your deaths instead of taking lives.</li>
+    <li>A level selection: start any level and see your best times.</li>
+    <li>Continue where you quit, and rewind (Backspace): the last minutes as a timeline to play on
+      from.</li>
     <li>Also new: keys you can change, full screen, pixels scaled by whole numbers or filling the
       window, and the game pauses when you switch to another window.</li>
   </ul>
@@ -239,7 +241,7 @@ cd Ouro-S.C.Out</code></pre></li>
         <dt>Music</dt><dd>Fred Motte</dd>
         <dt>Compression</dt><dd>Ross Williams</dd>
       </dl>
-      <p>Ouro S.C.Out by MetalSnake, 2026. Paul Mercat's 2008 port showed the way into the game.
+      <p>Ouro S.C.Out by MetalSnake, 2026. Paul Mercat's C++ port from 2008 was its starting point.
       This project is not affiliated with the authors of the original.</p>
     </div>
   </div>
