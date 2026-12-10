@@ -53,16 +53,12 @@ options, off by default unless noted.
 ## Pack library
 
 A place to share packs, free of charge for everyone. (Not to be called a
-"marketplace": nothing is sold.)
+"marketplace": nothing is sold.) Planned for all ports in `../ouro-server/PLAN.md`
+(decided 2026-12-10: a GitHub repository, submissions reviewed by MetalSnake, approval is
+the merge, an index on GitHub Pages).
 
-- [ ] Browse and download packs from the pack library inside the game
-- [ ] Players can submit their packs (levels, graphics, sounds, music)
-- [ ] Every submission is reviewed and approved by MetalSnake before it appears; the game
-      only loads approved packs
-- [ ] Decide how: e.g. a GitHub repository where submissions are pull requests and approval
-      is the merge, with an index the game reads from GitHub Pages; pack metadata (name,
-      author, license, version, game version); a signature or checksum so the game knows a
-      pack is approved and unchanged
+- [ ] Browse and download packs from the pack library inside the game (the framework's
+      "Get packs online..." screen)
 
 ## Release
 
