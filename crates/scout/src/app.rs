@@ -834,6 +834,7 @@ pub fn run(data: &GameData, dev: bool) -> Result<()> {
             2 * render::SCREEN_HEIGHT as u32,
         )
         .resizable()
+        .high_pixel_density()
         .position_centered()
         .build()?;
     let mut events = sdl.event_pump()?;
