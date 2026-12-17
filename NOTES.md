@@ -523,9 +523,13 @@ Deliberate differences from the original (the rules for all Ouro ports,
   animation); the records under it (`records.json`, ouro-framework's
   `ouro-play`): first, best and latest done run with their deaths. A
   run is from the level's start (the level screen's key) to its target
-  destroyed; deaths and restarts at checkpoints do not reset it; its time
-  counts the game's frames (60 a second) while playing, not the screens
-  between (decided for S.C.Out 2026-11-20; open to change). A level
+  destroyed; its time counts the game's frames (60 a second) while
+  playing, not the screens between. A death before any checkpoint of the
+  level starts the level and its time from 0 again; after a checkpoint
+  the time goes on (`Game::restarts_at_checkpoint`, a flag the port adds
+  to the restart state). The run's deaths are counted either way
+  (decided 2026-12-17, for every port: the time restarts only where the
+  whole level does). A level
   chosen there starts a game from it.
 - **Continue** (rule 4): quitting the program (⌘Q, the window's close
   box, Quit) keeps the game under way in `continue.json` (the core's

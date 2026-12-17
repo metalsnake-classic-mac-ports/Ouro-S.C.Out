@@ -166,6 +166,10 @@ pub(crate) struct RestartState {
     pub turret: Dir,
     pub switches: [bool; 5],
     pub no_death: bool,
+    /// Saved at a checkpoint, not at the level's start (the port's: the
+    /// frontend starts a run's time again only with the whole level).
+    #[serde(default)]
+    pub checkpoint: bool,
 }
 
 impl RestartState {
@@ -187,6 +191,7 @@ impl RestartState {
             turret: Dir::Down,
             switches: [false, false, false, false, true],
             no_death: false,
+            checkpoint: false,
         }
     }
 }
@@ -343,8 +348,15 @@ impl Game {
             turret: self.player.turret,
             switches: self.world.switches,
             no_death: self.world.no_death,
+            checkpoint: true,
         };
         self.world.projectile_count = 0;
+    }
+
+    /// Whether a life lost goes on from a checkpoint ([`Game::restart`]),
+    /// not from the level's start.
+    pub fn restarts_at_checkpoint(&self) -> bool {
+        self.restart.checkpoint
     }
 
     /// Begin the level like the original: the start box (0x108 after
@@ -538,6 +550,26 @@ impl Game {
 mod tests {
     use super::*;
     use crate::level::test_level;
+
+    /// A life lost goes on from a checkpoint once one is reached, from
+    /// the level's start before and after loading a level; a game kept
+    /// before the flag existed restarts as from the level's start.
+    #[test]
+    fn a_checkpoint_is_where_a_life_goes_on() {
+        let mut game = Game::new(test_level(&[], (5, 5)));
+        assert!(!game.restarts_at_checkpoint());
+        game.checkpoint();
+        assert!(game.restarts_at_checkpoint());
+        game.restart();
+        assert!(game.restarts_at_checkpoint(), "a restart keeps it");
+        game.load_level(test_level(&[], (5, 5)));
+        assert!(!game.restarts_at_checkpoint());
+        game.checkpoint();
+        let mut kept = serde_json::to_value(&game).unwrap();
+        kept["restart"].as_object_mut().unwrap().remove("checkpoint").unwrap();
+        let old: Game = serde_json::from_value(kept).unwrap();
+        assert!(!old.restarts_at_checkpoint());
+    }
 
     #[test]
     fn the_start_box_opens_and_closes() {

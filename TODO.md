@@ -24,12 +24,6 @@ options, off by default unless noted.
       menus by gamepad too. Maybe later shared by all ports in a common Ouro framework
 - [ ] Turn off the sound that plays when the player starts moving (101 / 108)
 
-## Level selection
-
-- [ ] What counts as a run's time: for now from the level's start to its target, deaths
-      included, the game's frames while playing (NOTES.md, "Port improvements"); confirm
-      or change
-
 ## Level editor
 
 - [ ] Edit levels and make new ones: tiles, floor, objects, start box, level name; try a

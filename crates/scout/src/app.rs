@@ -637,6 +637,12 @@ impl<'a> App<'a> {
                 // last checkpoint; the lives never run out
                 self.deaths += 1;
                 self.run_deaths += 1;
+                // the level from its start: its run's time from 0 too (the
+                // deaths stay counted); from a checkpoint it goes on
+                // (decided 2026-12-17)
+                if !self.game.restarts_at_checkpoint() {
+                    self.run_frames = 0;
+                }
                 self.game.player.lives = scout_core::game::LIVES;
                 self.game.restart();
                 if exit == Exit::SelfDestructed {
