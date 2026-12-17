@@ -136,11 +136,39 @@ struct Snap {
     deaths: u32,
     run_frames: u32,
     run_deaths: u32,
+    #[serde(default)]
+    checkpoint_time: CheckpointTime,
     /// The game's frames played (when the next snapshot is due)
     frames: u64,
     /// In play (else on the screens between levels: Continue shows the
     /// level screen)
     playing: bool,
+}
+
+/// A run's time when the level's last checkpoint was reached (rule 3): a
+/// death goes on with the time of the state it goes on from.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+struct CheckpointTime {
+    /// The checkpoints reached in the level (`Game::checkpoints`)
+    reached: u32,
+    /// The run's time at the last of them
+    frames: u32,
+}
+
+impl CheckpointTime {
+    /// After a game frame: a checkpoint newly reached keeps the run's time.
+    fn seen(&mut self, reached: u32, run_frames: u32) {
+        if reached != self.reached {
+            self.reached = reached;
+            self.frames = if reached > 0 { run_frames } else { 0 };
+        }
+    }
+
+    /// The run's time after a death: 0 from the level's start, the last
+    /// checkpoint's time from it.
+    fn after_death(&self, at_checkpoint: bool) -> u32 {
+        if at_checkpoint { self.frames } else { 0 }
+    }
 }
 
 /// The state of the program, without the SDL objects that draw it.
@@ -167,6 +195,8 @@ struct App<'a> {
     deaths: u32,
     run_frames: u32,
     run_deaths: u32,
+    /// The run's time at the level's last checkpoint.
+    checkpoint_time: CheckpointTime,
     /// A game is under way (Continue keeps it when the program is left).
     in_game: bool,
     records: Records,
@@ -213,6 +243,7 @@ impl<'a> App<'a> {
             deaths: 0,
             run_frames: 0,
             run_deaths: 0,
+            checkpoint_time: CheckpointTime::default(),
             in_game: false,
             records: Records::load(folder().map(|d| d.join("records.json")), FRAMES_PER_SECOND),
             rewind: Rewind::new(SNAPSHOT_EVERY, SNAPSHOTS),
@@ -240,6 +271,7 @@ impl<'a> App<'a> {
         self.deaths = 0;
         self.run_frames = 0;
         self.run_deaths = 0;
+        self.checkpoint_time = CheckpointTime::default();
         self.frames = 0;
         self.rewind.clear();
         self.in_game = true;
@@ -253,6 +285,7 @@ impl<'a> App<'a> {
             deaths: self.deaths,
             run_frames: self.run_frames,
             run_deaths: self.run_deaths,
+            checkpoint_time: self.checkpoint_time,
             frames: self.frames,
             playing: self.playing() || self.paused.is_some(),
         }
@@ -265,6 +298,7 @@ impl<'a> App<'a> {
         self.deaths = s.deaths;
         self.run_frames = s.run_frames;
         self.run_deaths = s.run_deaths;
+        self.checkpoint_time = s.checkpoint_time;
         self.frames = s.frames;
         self.paused = None;
         self.end_picture = false;
@@ -617,6 +651,7 @@ impl<'a> App<'a> {
         self.game.tick(key(keys, &self.settings));
         self.frames += 1;
         self.run_frames += 1;
+        self.checkpoint_time.seen(self.game.checkpoints(), self.run_frames);
         for id in std::mem::take(&mut self.game.sounds.start) {
             self.play_sound(id);
         }
@@ -637,12 +672,10 @@ impl<'a> App<'a> {
                 // last checkpoint; the lives never run out
                 self.deaths += 1;
                 self.run_deaths += 1;
-                // the level from its start: its run's time from 0 too (the
-                // deaths stay counted); from a checkpoint it goes on
-                // (decided 2026-12-17)
-                if !self.game.restarts_at_checkpoint() {
-                    self.run_frames = 0;
-                }
+                // the run's time as the state it goes on from had it: from
+                // the level's start 0, from a checkpoint its time then (the
+                // deaths stay counted; decided 2026-12-17)
+                self.run_frames = self.checkpoint_time.after_death(self.game.restarts_at_checkpoint());
                 self.game.player.lives = scout_core::game::LIVES;
                 self.game.restart();
                 if exit == Exit::SelfDestructed {
@@ -943,6 +976,23 @@ pub fn run(data: &GameData, dev: bool) -> Result<()> {
 mod tests {
     use super::*;
 
+    /// A death goes on with the run's time of the checkpoint it goes on
+    /// from (each one reached keeps its time), or from 0 at the level's
+    /// start; a new level forgets the checkpoints.
+    #[test]
+    fn the_run_time_goes_back_to_the_checkpoint() {
+        let mut t = CheckpointTime::default();
+        t.seen(0, 50);
+        assert_eq!(t.after_death(false), 0);
+        t.seen(1, 3600);
+        t.seen(1, 4800);
+        assert_eq!(t.after_death(true), 3600, "a minute at 60 a second, not the death's time");
+        t.seen(2, 6000);
+        assert_eq!(t.after_death(true), 6000);
+        t.seen(0, 1);
+        assert_eq!(t, CheckpointTime::default());
+    }
+
     /// A game kept as JSON plays on exactly as the one it was made from.
     #[test]
     fn a_kept_game_plays_on_the_same() {
@@ -953,7 +1003,7 @@ mod tests {
         for f in 0..400 {
             game.tick(keys[f / 37 % keys.len()]);
         }
-        let snap = Snap { level: 2, game, no_walls: false, deaths: 1, run_frames: 400, run_deaths: 1, frames: 400, playing: true };
+        let snap = Snap { level: 2, game, no_walls: false, deaths: 1, run_frames: 400, run_deaths: 1, checkpoint_time: CheckpointTime::default(), frames: 400, playing: true };
         let json = serde_json::to_string(&snap).unwrap();
         let mut copy: Snap = serde_json::from_str(&json).unwrap();
         let mut game = snap.game;

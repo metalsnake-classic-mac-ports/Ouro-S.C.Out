@@ -526,8 +526,10 @@ Deliberate differences from the original (the rules for all Ouro ports,
   destroyed; its time counts the game's frames (60 a second) while
   playing, not the screens between. A death before any checkpoint of the
   level starts the level and its time from 0 again; after a checkpoint
-  the time goes on (`Game::restarts_at_checkpoint`, a flag the port adds
-  to the restart state). The run's deaths are counted either way
+  the time goes on from the time that checkpoint was reached at (the
+  time belongs to the state played on from; `Game::checkpoints`, a count
+  the port adds to the restart state, and the frontend's
+  `CheckpointTime`). The run's deaths are counted either way
   (decided 2026-12-17, for every port: the time restarts only where the
   whole level does). A level
   chosen there starts a game from it.

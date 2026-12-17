@@ -166,10 +166,11 @@ pub(crate) struct RestartState {
     pub turret: Dir,
     pub switches: [bool; 5],
     pub no_death: bool,
-    /// Saved at a checkpoint, not at the level's start (the port's: the
-    /// frontend starts a run's time again only with the whole level).
+    /// The checkpoints reached in this level, this one the last; 0: saved
+    /// at the level's start (the port's: the frontend keeps a run's time
+    /// by it).
     #[serde(default)]
-    pub checkpoint: bool,
+    pub checkpoint: u32,
 }
 
 impl RestartState {
@@ -191,7 +192,7 @@ impl RestartState {
             turret: Dir::Down,
             switches: [false, false, false, false, true],
             no_death: false,
-            checkpoint: false,
+            checkpoint: 0,
         }
     }
 }
@@ -348,7 +349,7 @@ impl Game {
             turret: self.player.turret,
             switches: self.world.switches,
             no_death: self.world.no_death,
-            checkpoint: true,
+            checkpoint: self.restart.checkpoint + 1,
         };
         self.world.projectile_count = 0;
     }
@@ -356,6 +357,12 @@ impl Game {
     /// Whether a life lost goes on from a checkpoint ([`Game::restart`]),
     /// not from the level's start.
     pub fn restarts_at_checkpoint(&self) -> bool {
+        self.restart.checkpoint > 0
+    }
+
+    /// How many checkpoints were reached in this level (0 after loading
+    /// it).
+    pub fn checkpoints(&self) -> u32 {
         self.restart.checkpoint
     }
 
@@ -562,6 +569,8 @@ mod tests {
         assert!(game.restarts_at_checkpoint());
         game.restart();
         assert!(game.restarts_at_checkpoint(), "a restart keeps it");
+        game.checkpoint();
+        assert_eq!(game.checkpoints(), 2);
         game.load_level(test_level(&[], (5, 5)));
         assert!(!game.restarts_at_checkpoint());
         game.checkpoint();

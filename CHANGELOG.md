@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A level's time starts again when a death starts the level from its beginning; after a
-  checkpoint it goes on (the deaths of the run stay counted either way).
+  checkpoint it goes on from the time the checkpoint was reached at (the deaths of the run
+  stay counted either way).
 - On high-resolution screens (Retina) the window is drawn at the screen's own pixels: the
   picture and the texts are sharper, and whole-multiple scaling has finer steps.
 
