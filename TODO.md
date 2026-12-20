@@ -30,7 +30,7 @@ options, off by default unless noted.
 - [ ] Edit levels and make new ones: tiles, floor, objects, start box, level name; try a
       level right away from the editor
 - [ ] Save levels into a level pack (see data packs)
-- [ ] Decide: inside the game (a menu entry) or a separate program
+- [ ] Inside the game or a separate program: the user decides (USER.md)
 
 ## Data packs
 
@@ -57,8 +57,8 @@ the merge, an index on GitHub Pages).
 
 ## Release
 
-- [ ] Build and test on Windows and Linux (so far built only on macOS; the Homebrew bottle
-      also builds on Linux) - e.g. GitHub Actions for all three systems
+- [ ] Windows and Linux: a Windows build in GitHub Actions and the Linux bottle exist; fix
+      what the user finds playing them (USER.md)
 - [ ] Downloads on GitHub Releases: a macOS app (`.app`, signed and notarized), a Windows
       program, a Linux package
 - [ ] Homebrew bottles for Intel Macs (a `macos-15-intel` runner); macOS 14 has none because
