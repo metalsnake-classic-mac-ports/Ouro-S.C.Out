@@ -16,7 +16,7 @@ on:
 permissions: {}
 
 env:
-  # the ouro-framework version this game version is built with (as in the
+  # the ouro-framework version a release is built with (as in the
   # Homebrew formula); raise it together with the game's release
   FRAMEWORK_REF: v0.1.0
   CRATE: scout
@@ -42,7 +42,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: metalsnake-classic-mac-ports/ouro-framework
-          ref: ${{ env.FRAMEWORK_REF }}
+          # a release takes the pinned version, a test build the newest
+          ref: ${{ (inputs.tag != '' || startsWith(github.ref, 'refs/tags/')) && env.FRAMEWORK_REF || 'main' }}
           path: ouro-framework
           persist-credentials: false
 
