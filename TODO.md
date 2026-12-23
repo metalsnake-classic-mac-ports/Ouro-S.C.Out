@@ -50,7 +50,7 @@ options, off by default unless noted.
 A place to share packs, free of charge for everyone. (Not to be called a
 "marketplace": nothing is sold.) Planned for all ports in `../ouro-packs/PLAN.md`
 (decided 2026-12-10: a GitHub repository, submissions reviewed by MetalSnake, approval is
-the merge, an index on GitHub Pages).
+a comment on the submission, the index is a file in the repository).
 
 - [ ] Browse and download packs from the pack library inside the game (the framework's
       "Get packs online..." screen)
