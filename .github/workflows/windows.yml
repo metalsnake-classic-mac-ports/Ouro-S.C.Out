@@ -56,6 +56,12 @@ jobs:
             game/target
           key: windows-cargo-${{ hashFiles('game/Cargo.lock') }}
 
+      # --version then prints e.g. 0.3.0+test.20261224.e8b3385
+      - name: Mark a test build
+        if: inputs.tag == '' && !startsWith(github.ref, 'refs/tags/')
+        working-directory: game
+        run: echo "OURO_BUILD=+test.$(date -u +%Y%m%d).$(git rev-parse --short=7 HEAD)" >> "$GITHUB_ENV"
+
       # SDL3 is built from source (needs CMake, which the runner has) and
       # linked statically. The C runtime stays a DLL: sdl3-sys builds SDL
       # against it (/MD), so +crt-static does not link. Its vcruntime DLLs
@@ -94,11 +100,12 @@ jobs:
           ls -l "$name"
           7z a "../$BINARY-windows-x64.zip" "$name" > /dev/null
           echo "ZIP=$BINARY-windows-x64.zip" >> "$GITHUB_ENV"
+          echo "ARTIFACT=$name" >> "$GITHUB_ENV"
 
       - name: Keep as artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ env.BINARY }}-windows-x64
+          name: ${{ env.ARTIFACT }}
           path: ${{ env.ZIP }}
 
       - name: Attach to the release
